@@ -53,10 +53,10 @@ function build(){
  let center=document.createElement('div');center.className='center';center.style.gridRow='7/span 3';center.style.gridColumn='7/span 3';board.append(center);
  renderTokens(cells);
 }
-function pos(i,p){if(p<0)return bases[i][0];if(p<52)return track[(starts[i]+p)%52];return lanes[i][p-52]||[7,7];}
+function pos(i,p,t){if(p<0)return bases[i][t];if(p<52)return track[(starts[i]+p)%52];return lanes[i][p-52]||[7,7];}
 function renderTokens(cells){
  document.querySelectorAll('.token').forEach(x=>x.remove());
- colors.forEach((color,i)=>state[i].forEach((p,t)=>{let [r,c]=pos(i,p),el=document.createElement('button');el.className='token '+color;el.textContent=t+1;el.setAttribute('aria-label',names[i]+' token '+(t+1));let can=turn===i&&roll!==null&&legal(i,t);if(can)el.classList.add('movable');el.disabled=!can||finished;el.onclick=()=>move(i,t);let cell=cells[key(r,c)];if(cell)cell.append(el);else board.append(el);}));
+ colors.forEach((color,i)=>state[i].forEach((p,t)=>{let [r,c]=pos(i,p,t),el=document.createElement('button');el.className='token '+color;el.textContent=t+1;el.setAttribute('aria-label',names[i]+' token '+(t+1));let can=turn===i&&roll!==null&&legal(i,t);if(can)el.classList.add('movable');el.disabled=!can||finished;el.onclick=()=>move(i,t);let cell=cells[key(r,c)];if(cell)cell.append(el);else board.append(el);}));
  updateUI();
 }
 function legal(i,t){let p=state[i][t];if(p===57)return false;if(p===-1)return roll===6;if(p+roll>57)return false;return true;}
