@@ -1,20 +1,17 @@
 # LUFO — Ludo
 
-A small, mobile-friendly, local pass-and-play Ludo game built with plain HTML, CSS and JavaScript.
+A mobile-friendly, local pass-and-play Ludo game built with HTML, CSS and JavaScript, with an Android WebView wrapper.
 
-## Play
-Open [the GitHub Pages site](https://ayanshtripathi-cpu.github.io/Lufo/) after enabling Pages.
+## Play on the web
+Enable **Settings → Pages → Deploy from a branch → main → /(root)**.
 
-## Enable GitHub Pages
-1. Open **Settings → Pages** in this repository.
-2. Under **Build and deployment**, choose **Deploy from a branch**.
-3. Select **main** and **/(root)**, then Save.
-4. Wait for GitHub Pages to publish the site.
+## Build Android APK
+Every push to `main` runs **Build LUFO Android APK** in GitHub Actions. When the workflow succeeds, open the run and download the `LUFO-debug-apk` artifact ZIP. Extract it to get `app-debug.apk`.
 
-## Controls
-- Tap **Roll Dice**.
-- Tap a highlighted token to move it.
-- Roll a 6 to bring a token out of base.
-- First player to bring all four tokens home wins.
+## Game
+- Four local players: Red, Green, Yellow and Blue.
+- Roll a 6 to bring a token out.
+- Tap a highlighted token to move.
+- Capture opponents and race all four tokens home.
 
-Made for quick local play.
+The APK is a debug build for personal testing, not a Play Store release.
